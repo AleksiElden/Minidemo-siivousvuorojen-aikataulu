@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siivouspalveluaikataulu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1>Siivouspalveluaikataulu</h1>
+    <div class="header-user">
+      <span id="who"></span>
+      <button id="logout" class="hidden">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="auth" class="card auth">
+      <h2 id="authTitle">Log in</h2>
+
+      <form id="authForm">
+        <label for="username">Käyttäjätunnus</label>
+        <input id="username" required autocomplete="username">
+
+        <label for="password">Salasana</label>
+        <input id="password" type="password" required autocomplete="current-password">
+
+        <button id="authSubmit" type="submit">Log in</button>
+        <p id="authError" class="error"></p>
+      </form>
+
+      <button id="toggleAuth" class="link-button" type="button">
+        Luo tili
+      </button>
+    </section>
+
+    <section id="app" class="hidden">
+
+      <div class="toolbar card">
+        <button id="prevWeek">← Edellinen viikko</button>
+        <h2 id="weekLabel"></h2>
+        <button id="nextWeek">Seuraava viikko →</button>
+        <button id="today">Tänään</button>
+      </div>
+
+      <div class="section-heading">
+        <h2>Viikoittaiset vuorot</h2>
+        <button id="addShift">+ Lisää vuoro</button>
+      </div>
+
+      <div id="calendar" class="calendar"></div>
+
+      <section id="editor" class="card hidden">
+        <h2 id="editorTitle">Lisää vuoro</h2>
+
+        <form id="shiftForm">
+          <input type="hidden" id="shiftId">
+
+          <label for="employee">Työntekijä</label>
+          <input id="employee" required>
+
+          <label for="date">Päivä</label>
+          <input id="date" type="date" required>
+
+          <label for="start">Aloitusaika</label>
+          <input id="start" type="time" required>
+
+          <label for="end">Päättymisaika</label>
+          <input id="end" type="time" required>
+
+          <label for="role">Työtehtävä</label>
+          <input id="role" placeholder="Siivous, toimisto, etc.">
+
+          <p id="shiftError" class="error"></p>
+
+          <div class="form-buttons">
+            <button type="submit">Lisää vuoro</button>
+            <button type="button" id="cancelEdit" class="secondary">
+              Peruuta
+            </button>
+          </div>
+        </form>
+      </section>
+
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
